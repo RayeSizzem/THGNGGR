@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} — Gallery</title>
+<style>
+:root{--bg:#0e0e10;--fg:#ece9e4;--mute:#8d8a85;--acc:#d4a24c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+header{padding:72px 6vw 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+h1{font:600 clamp(40px,7vw,88px)/.95 Georgia,serif;letter-spacing:-.02em;color:var(--acc)}
+header p{color:var(--mute);max-width:34ch}
+nav a{color:var(--fg);text-decoration:none;margin-left:20px;border-bottom:1px solid transparent}nav a:hover{border-color:var(--acc)}
+.grid{columns:3 320px;column-gap:18px;padding:0 6vw 60px}
+.card{break-inside:avoid;margin:0 0 18px;cursor:zoom-in;overflow:hidden;border-radius:6px;background:#18181b}
+.card img{width:100%;height:auto;display:block;transition:transform .5s ease}
+.card:hover img{transform:scale(1.03)}
+figcaption{padding:10px 12px 12px;display:flex;flex-direction:column}
+figcaption span{color:var(--mute);font-size:13px}
+#about{padding:60px 6vw;border-top:1px solid #222;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+#about h2{font:600 28px Georgia,serif}#about a{color:var(--acc)}
+footer{padding:30px 6vw;color:var(--mute);font-size:13px;border-top:1px solid #222}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9}
+#lb.on{display:flex}#lb img{max-width:92vw;max-height:84vh;object-fit:contain}
+#lb p{margin-top:12px;color:var(--mute)}
+#lb button{position:absolute;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;padding:16px}
+#x{top:8px;right:14px}#pv{left:8px}#nx{right:8px}
+@media(max-width:700px){#about{grid-template-columns:1fr}}
+</style></head><body>
+<header><div><h1>{{TITLE}}</h1><p>{{TAGLINE}}</p></div>
+<nav><a href="#work">Gallery</a><a href="#about">About</a></nav></header>
+<main class="grid" id="work">
+{{CARDS}}
+</main>
+<section id="about"><h2>About</h2><div><p>Replace this with a short bio: who you are, what you make, and the tools you use.</p><p style="margin-top:12px">Contact: <a href="mailto:you@example.com">you@example.com</a></p></div></section>
+<footer>Images credited as AI-generated or to their original owners where known. All third-party artwork belongs to its respective creators.</footer>
+<div id="lb"><button id="x" aria-label="Close">×</button><button id="pv" aria-label="Previous">‹</button><img alt=""><p></p><button id="nx" aria-label="Next">›</button></div>
+<script>
+const cs=[...document.querySelectorAll('.card')],lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');let k=0;
+function show(i){k=(i+cs.length)%cs.length;const c=cs[k];li.src=c.dataset.full;const cr=c.querySelector('span').textContent;lp.textContent=c.querySelector('b').textContent+(cr?' — '+cr:'');lb.classList.add('on')}
+cs.forEach((c,i)=>c.onclick=()=>show(i));
+x.onclick=()=>lb.classList.remove('on');pv.onclick=e=>{e.stopPropagation();show(k-1)};nx.onclick=e=>{e.stopPropagation();show(k+1)};
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+document.onkeydown=e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)};
+</script></body></html>
